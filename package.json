@@ -1,0 +1,48 @@
+{
+  "name": "@migrateforce/cli",
+  "version": "0.1.0",
+  "description": "CLI tool for managing MigrateForce skills and MCP servers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "migrateforce": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/cli.ts --format cjs --dts --clean",
+    "dev": "tsup src/cli.ts --format cjs --dts --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "migrateforce",
+    "skills",
+    "mcp",
+    "ai",
+    "agents",
+    "cli"
+  ],
+  "author": "MigrateForce <hello@migrateforce.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/migrateforce/migrateforce-cli.git"
+  },
+  "homepage": "https://migrateforce.com/cli",
+  "bugs": {
+    "url": "https://github.com/migrateforce/migrateforce-cli/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
