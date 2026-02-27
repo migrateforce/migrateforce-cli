@@ -10,8 +10,9 @@ We liberate enterprise knowledge from legacy SaaS and transform it into agent-re
 
 | Repository                                                                      | Description                               | License   |
 | ------------------------------------------------------------------------------- | ----------------------------------------- | --------- |
+| [**@migrateforce/skills**](https://github.com/migrateforce/migrateforce-skills) | Skills library + SKILL.md specification   | MIT       |
 | [**@migrateforce/cli**](https://github.com/migrateforce/migrateforce-cli)       | End-user CLI: convert, lint, skills, auth | MIT       |
-| migrateforce-agent                                                              | Reference agent implementation            | Coming soon |
+| migrateforce-agent                                                              | Reference agent implementation            | Coming Q2 |
 
 ---
 
