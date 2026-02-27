@@ -1,132 +1,106 @@
-# @migrateforce/cli
+# MigrateForce
 
-CLI tool for managing MigrateForce skills and MCP servers.
+**Turn your legacy systems into Skills that agents can use.**
 
-## Installation
+We liberate enterprise knowledge from legacy SaaS and transform it into agent-ready capabilities that compound in value over time.
 
-```bash
-npm install -g @migrateforce/cli
+---
+
+## What We Build
+
+| Repository                                                                      | Description                               | License   |
+| ------------------------------------------------------------------------------- | ----------------------------------------- | --------- |
+| [**@migrateforce/cli**](https://github.com/migrateforce/migrateforce-cli)       | End-user CLI: convert, lint, skills, auth | MIT       |
+| migrateforce-agent                                                              | Reference agent implementation            | Coming soon |
+
+---
+
+## The Two Primitives
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                                                                     │
+│   SKILLS = What to do (knowledge, context, playbooks, constraints)  │
+│   MCP    = How to do it (tools, actions, API calls, integrations)   │
+│                                                                     │
+│   Combined = Complete solutions that AI agents can execute          │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-Or use directly with npx:
+**Skills are portable.** SKILL.md works anywhere—not locked to any vendor.
 
-```bash
-npx @migrateforce/cli skill add patient-intake
-```
+**Skills are composable.** Agents combine Skills into complex workflows.
 
-## Commands
+**Skills compound.** More Skills = more valuable platform.
 
-### Skills
-
-```bash
-# Add a skill from the library
-migrateforce skill add patient-intake
-
-# Initialize a new skill from template
-migrateforce skill init my-new-skill
-
-# Validate a skill file
-migrateforce skill validate ./skills/my-skill/SKILL.md
-
-# Validate all skills
-migrateforce skill validate --all
-
-# List available skills
-migrateforce skill list
-```
+---
 
 ## Quick Start
 
-### Add an existing skill
-
 ```bash
-# Add the patient-intake skill to your project
+# Convert a REST API to an MCP server
+npx @migrateforce/cli convert --spec openapi.yaml --base-url https://api.example.com
+
+# Add a skill to your project
 npx @migrateforce/cli skill add patient-intake
 
-# The skill is created at ./skills/patient-intake/SKILL.md
-```
-
-### Create a new skill
-
-```bash
-# Initialize a new skill from template
-npx @migrateforce/cli skill init my-custom-skill
-
-# Edit the generated SKILL.md
-code ./skills/my-custom-skill/SKILL.md
-
 # Validate your skill
-npx @migrateforce/cli skill validate ./skills/my-custom-skill/SKILL.md
+npx @migrateforce/cli skill validate
 ```
 
-## Directory Structure
+---
 
-After adding skills, your project will have:
+## The SKILL.md Format
 
-```
-your-project/
-├── skills/
-│   ├── patient-intake/
-│   │   └── SKILL.md
-│   └── my-custom-skill/
-│       └── SKILL.md
-└── package.json
-```
-
-## SKILL.md Format
-
-Skills use YAML frontmatter + Markdown:
+Skills follow the Anthropic Agent Skills specification:
 
 ```yaml
 ---
-name: my-skill
-description: What the skill does and when to use it
-license: MIT
+name: patient-intake-automation
+description: Automates patient intake for healthcare practices
 metadata:
   industry: healthcare
   complexity: medium
+  value_driver: cost_reduction
 ---
 
 ## Summary
+Automates patient intake by extracting form data, validating insurance,
+and pre-populating EHR records.
 
-Detailed description...
-
-## Inputs
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| field | string | yes | Description |
+## Inputs Required
+- patient_form: Completed intake form
+- insurance_info: Policy details
 
 ## Outputs
-
-| Field | Type | Description |
-|-------|------|-------------|
-| result | object | Description |
+- patient_record: Validated data for EHR
+- eligibility_status: Insurance verification result
 ```
 
-## Using with Agents
+---
 
-Skills provide context for AI agents:
+## Philosophy
 
-```typescript
-import { loadSkill } from '@migrateforce/skills';
+| Principle                         | What It Means                                      |
+| --------------------------------- | -------------------------------------------------- |
+| **Open Source First**             | Core tools are MIT licensed—use anywhere           |
+| **Sovereignty Over Subscription** | You own your Skills, no lock-in, no per-seat taxes |
+| **Local-First**                   | Skills run in your VPC, not our cloud              |
+| **Model Independence**            | Swap LLMs without changing Skills                  |
 
-const skill = await loadSkill('./skills/patient-intake/SKILL.md');
-
-// Use skill.body as context for your agent
-const systemPrompt = `You are an AI assistant with the following skill:
-
-${skill.body}
-
-Use this skill when the user's request matches the described use case.`;
-```
+---
 
 ## Links
 
-- [Skills Library](https://github.com/migrateforce/migrateforce-skills)
-- [MCP Generator](https://github.com/migrateforce/migrateforce-mcp)
-- [Documentation](https://migrateforce.com/docs)
+🌐 [migrateforce.com](https://www.migrateforce.com) — Skills Directory & Assessment Engine
 
-## License
+📚 [Documentation](https://www.migrateforce.com/docs) — Guides and API reference
 
-MIT
+💬 [X](https://x.com/migrateforce) — Community
+
+---
+
+<p align="center">
+  <sub>Built for enterprises escaping legacy SaaS prisons</sub>
+</p>
